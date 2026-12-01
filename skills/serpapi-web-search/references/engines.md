@@ -13,7 +13,7 @@ Use `google` when knowledge graph, ads, or advanced SERP features are needed.
 | Yandex | `yandex` | `text` | https://serpapi.com/yandex-search-api |
 | Baidu | `baidu` | `q` | https://serpapi.com/baidu-search-api |
 | Google AI Mode | `google_ai_mode` | `q` | https://serpapi.com/google-ai-mode-api |
-| Google AI Overview | `google_ai_overview` | `q` | https://serpapi.com/google-ai-overview-api |
+| Google AI Overview | `google_ai_overview` | `page_token` | https://serpapi.com/google-ai-overview-api |
 | Bing Copilot | `bing_copilot` | `q` | https://serpapi.com/bing-copilot-api |
 | Brave AI | `brave_ai_mode` | `q` | https://serpapi.com/brave-ai-mode-api |
 | Amazon | `amazon` | `k` | https://serpapi.com/amazon-search-api |
@@ -25,7 +25,7 @@ Use `google` when knowledge graph, ads, or advanced SERP features are needed.
 | Google Local | `google_local` | `q` | https://serpapi.com/google-local-api |
 | Yelp | `yelp` | `find_desc` | https://serpapi.com/yelp-search-api |
 | TripAdvisor | `tripadvisor` | `q` | https://serpapi.com/tripadvisor-search-api |
-| OpenTable Reviews | `open_table_reviews` | `restaurant_id` | https://serpapi.com/open-table-reviews-api |
+| OpenTable Reviews | `open_table_reviews` | `rid` | https://serpapi.com/open-table-reviews-api |
 | Google Scholar | `google_scholar` | `q` | https://serpapi.com/google-scholar-api |
 | Google Patents | `google_patents` | `q` | https://serpapi.com/google-patents-api |
 | Google News | `google_news` | `q` | https://serpapi.com/google-news-api |

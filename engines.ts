@@ -25,7 +25,7 @@ export const ENGINE_QUERY_PARAM: Record<string, string> = {
 
   // AI search
   google_ai_mode: "q",
-  google_ai_overview: "q",
+  google_ai_overview: "page_token",
   bing_copilot: "q",
   brave_ai_mode: "q",
 
@@ -41,7 +41,7 @@ export const ENGINE_QUERY_PARAM: Record<string, string> = {
   google_local: "q",
   yelp: "find_desc",
   tripadvisor: "q",
-  open_table_reviews: "restaurant_id",
+  open_table_reviews: "rid",
 
   // Research
   google_scholar: "q",

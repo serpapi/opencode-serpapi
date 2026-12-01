@@ -39,6 +39,31 @@ describe("serpapi_search", () => {
     })
   })
 
+  it("sends the query under each engine's documented parameter name", async () => {
+    process.env.SERPAPI_API_KEY = "trusted-key"
+    const fetchMock = vi.fn(async (_input: string | URL | Request) => new Response('{"ok":true}', { status: 200 }))
+    vi.stubGlobal("fetch", fetchMock)
+    const search = (await pluginHooks()).tool?.serpapi_search
+    if (!search) throw new Error("serpapi_search was not registered")
+
+    await search.execute({ engine: "open_table_reviews", q: "r/central-park-boathouse-new-york-2" }, {} as never)
+    await search.execute({ engine: "google_ai_overview", q: "overview-token" }, {} as never)
+
+    const [openTable, aiOverview] = fetchMock.mock.calls.map(([input]) => Object.fromEntries(new URL(String(input)).searchParams))
+    expect(openTable).toEqual({
+      engine: "open_table_reviews",
+      rid: "r/central-park-boathouse-new-york-2",
+      api_key: "trusted-key",
+    })
+    expect(openTable).not.toHaveProperty("restaurant_id")
+    expect(aiOverview).toEqual({
+      engine: "google_ai_overview",
+      page_token: "overview-token",
+      api_key: "trusted-key",
+    })
+    expect(aiOverview).not.toHaveProperty("q")
+  })
+
   it("returns HTTP failures as tool output", async () => {
     process.env.SERPAPI_API_KEY = "test-key"
     vi.stubGlobal("fetch", vi.fn(async () => new Response("rate limited", { status: 429 })))
